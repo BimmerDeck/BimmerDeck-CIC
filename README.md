@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.4
+# BimmerDeck 0.5.5
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.4-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.5-USB.zip)**
 
-> **Preview.** 0.5.4 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.5 has been tested on a PC and in an emulator only, not yet in a car.
 
 ![Screens](docs/screens-en.png)
 
@@ -36,8 +36,8 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 
 ## What has been tested
 
-- In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. This was rebuilt in 0.5.3.
-- On a PC and an SH4 emulator only: everything new since 0.4.0, including engine values, installing from the menu of the USB stick, holding the controller, other engines and the UDS protocol.
+- In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive.
+- On a PC and an SH4 emulator only: everything new in 0.5.5 (frequent engine polling, speed from the engine unit, range from the first kilometres, holding the controller for 2 seconds, closing the screen when CarPlay appears), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -68,25 +68,26 @@ Another CFW already in the car is left alone unless `update_cfw` is present. Rep
 ## Controls
 
 - Every screen is its own entry in the list: sport gauges, track gauges (the whole screen, without the arc on the left), sensors, trip, particulate filter ("Engine" on petrol cars), last refuelling, refuelling log, fault memory, acceleration timer; below them "Settings" and "About the developer".
-- Controller to the left or BACK: go back. Hold the controller for about a second: settings of the screen, where you choose what each place shows. Where a press has no other use, it opens the settings too.
+- Controller to the left or BACK: go back. Hold the controller for 2 seconds: settings of the screen, where you choose what each place shows. In the settings every press applies the choice at once. On CIC units that do not report the release of the controller (2009-2010) a press opens the settings of the gauges.
+- When CarPlay (`bmw-cic-mmi`) appears, BimmerDeck closes its screen so that the controller goes to CarPlay.
 - The OPTION button works only in the "Settings" list: CFW does not pass it to full-screen apps.
 - "Settings": top line, warnings, units, language, exchange with the USB stick. The icon of the top line is one of the three that CFW allows; the line cannot be shown without an icon.
 - A value that the car does not have is left out of screens and lists, and another takes its place. A sensor counts as missing when the control unit has given an impossible value ten times in a row.
-- The top line shows up to four values separated by " | ": temperatures, consumption now and average, range, trip distance, average speed and others. The range is calculated from the fuel in the tank and the average consumption and may differ from the instrument cluster.
+- The top line shows up to four values separated by " | ": temperatures, consumption now and average, range, trip distance, average speed and others. The range is calculated from the fuel in the tank and the average consumption and may differ from the instrument cluster. Until the program has driven enough, the usual consumption of such an engine is included, for example 6.5 l/100 km for a four-cylinder diesel; from 100 km on only the measured one counts. If the line is longer than the 63 characters that CFW accepts, spaces and some units are left out.
 - "Auto scale" in the settings of the sport gauges and the track gauges, for tuned cars: when power, torque or boost stays above the end of the scale, the scale grows to the next step and stays so. Without the check mark the limit does not change. Power, torque and boost scales can also be set by hand there.
 - "Frames per second" in the screen settings is the measured drawing speed while the needles move.
 
 ## Acceleration timer
 
-The settings of this screen have check boxes for the runs: 0-50, 0-100, 0-200, 60-100, 80-120, 100-200 km/h, 1/8 and 1/4 mile, braking 100-0. With miles selected: 0-30, 0-60, 0-100, 30-50, 50-70, 60-130 mph, braking 60-0.
+Hold the controller for 2 seconds to choose the runs with check boxes: 0-50, 0-100, 0-200, 60-100, 80-120, 100-200 km/h, 1/8 and 1/4 mile, braking 100-0. With miles selected: 0-30, 0-60, 0-100, 30-50, 50-70, 60-130 mph, braking 60-0.
 
 A run starts by itself while this screen is open: from standstill when the car moves off after a full stop, rolling when it passes the lower speed. Lifting off the throttle discards an unfinished run. Best results are saved.
 
-Times are measured from the speed that the CIC provides, not from GPS. It comes in whole numbers and not continuously, so the bottom of the screen shows an estimate of the error. The constant error of the speedometer is not included. Measure only on a closed course and do not look at the screen while accelerating.
+Times are not measured by GPS but from the speed of the engine unit (most diesels with the KWP protocol), in other cars from the speed that the CIC provides. It does not come continuously, so the bottom of the screen shows an estimate of the error. The constant error of the speedometer is not included. Measure only on a closed course and do not look at the screen while accelerating.
 
 ## Engines
 
-168 control unit variants in 77 profiles: diesel M47, M57, N47, N57, petrol N43, N45, N46, N51-N55, N62, N63, N73, N74, S54, S55, S63, S65, S85 and others. The available values differ. If the control unit is not recognised, the top of the screen shows "Unknown unit" with its number: please send it together with `plugin.log`.
+168 control unit variants in 77 profiles: diesel M47, M57, N47, N57, petrol N43, N45, N46, N51-N55, N62, N63, N73, N74, S54, S55, S63, S65, S85 and others. The available values differ. If the control unit is not recognised, the top of the screen shows "Unknown unit" with its number: please send it together with `plugin.log`. "Save data to USB" in the settings also writes `diag.txt` to the stick: a log with the polling rate and screen events.
 
 ## Fault memory
 
