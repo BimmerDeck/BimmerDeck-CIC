@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.5
+# BimmerDeck 0.5.6
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.5-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.6-USB.zip)**
 
-> **Preview.** 0.5.5 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.4 runs in a car; the car test of 0.5.5 is still to come.
+> **Preview.** 0.5.6 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.5.6 is still to come.
 
 ![Screens](docs/screens-en.png)
 
@@ -36,8 +36,8 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 
 ## What has been tested
 
-- In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive.
-- On a PC and an SH4 emulator only: everything new in 0.5.5 (frequent engine polling, speed from the engine unit, range from the first kilometres, holding the controller for 2 seconds, closing the screen when CarPlay appears), and also other engines and the UDS protocol.
+- In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive. In 0.5.5 the screen gives way to CarPlay, which the controller then operates.
+- On a PC and an SH4 emulator only: everything new in 0.5.6 (smooth needles and numbers, faster opening of the screens, the compatibility check), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -48,7 +48,7 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 4. If CFW is already there, after a few seconds a menu opens by itself over the CIC screen. Turn and press the iDrive controller to use it. Once it is open, the stick is no longer needed.
 5. Choose "Install BimmerDeck" or "Update BimmerDeck". A bar shows the progress. After an update or a removal choose "Restart the CIC". Do this only while parked.
 
-The menu has: install; update and remove (shown only when the program is installed); restart the CIC; BimmerDeck version; CIC version; credits and licences; language; close. It opens every time the stick is inserted and is not installed on the CIC. It closes by itself after two minutes without input. The "CICPulse Setup" entry of version 0.4 is removed.
+The menu has: install; update and remove (shown only when the program is installed); restart the CIC; compatibility; CIC version; credits and licences; language; close. It opens every time the stick is inserted and is not installed on the CIC. It closes by itself after two minutes without input. The "CICPulse Setup" entry of version 0.4 is removed.
 
 **Use the menu only while parked and close it before driving:** while it is open it can cover the picture of the rear view camera.
 
@@ -58,10 +58,14 @@ Optional empty files on the stick:
 
 | File | What it does |
 | --- | --- |
+| `BimmerDeck/check` | only checks compatibility: installs and changes nothing, the result is on the screen and in `BimmerDeck.TXT` |
+| `BimmerDeck/force` | first installation even if the check found an obstacle |
 | `BimmerDeck/auto` | installs or updates BimmerDeck at once with the CFW installer, without the menu, and restarts the CIC; with the same version already installed the menu opens |
 | `BimmerDeck/update_cfw` | runs the CFW installer to replace another CFW version with 0.12.0 |
 | `CFW/uninstall` | removes CFW (together with `CFW/uninstall_apps`, also the apps and their data) |
 | `cicfw-noautostart` in the root | apps do not start by themselves while the stick is in: for restart loops |
+
+The compatibility check reads the HMI version, the `REMOTE_HMI` coding, whether CFW is there and the free space. It also runs by itself: before the first installation (nothing is written to a CIC that is certainly not compatible) and in the stick menu under Compatibility. It never changes the coding.
 
 Another CFW already in the car is left alone unless `update_cfw` is present. Reports: `BimmerDeck.TXT`, `CFWINSTALL.TXT`.
 
