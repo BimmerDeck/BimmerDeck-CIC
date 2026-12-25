@@ -1,0 +1,27 @@
+BimmerDeck: terms of use
+========================
+
+1. You may download and install BimmerDeck free of charge for noncommercial use.
+2. You may share a link to its official page, https://github.com/BimmerDeck.
+3. Without written permission you may not: sell BimmerDeck or charge for installing it, change it,
+   decompile it or extract its code, publish copies or changed versions, remove the names of its
+   authors, or use the BimmerDeck name and logo for other programs.
+4. These terms cover only the parts made for BimmerDeck. The parts of other authors stay under their
+   own licences, which these terms do not limit: see NOTICE.txt and CFW-LICENSE.md
+   (PolyForm Noncommercial 1.0.0, https://polyformproject.org/licenses/noncommercial/1.0.0).
+5. No warranty of any kind. You install and use it at your own risk. Use it only while parked where
+   the instructions say so. Not affiliated with BMW AG; BMW and iDrive are its trademarks.
+
+BimmerDeck: условия использования
+=================================
+
+1. Скачивать и ставить BimmerDeck можно бесплатно, для некоммерческого использования.
+2. Можно делиться ссылкой на официальную страницу https://github.com/BimmerDeck.
+3. Без письменного разрешения нельзя: продавать BimmerDeck или брать деньги за установку, изменять,
+   декомпилировать или извлекать код, выкладывать копии и изменённые версии, убирать имена авторов,
+   использовать имя и логотип BimmerDeck для других программ.
+4. Эти условия относятся только к частям, сделанным для BimmerDeck. Части других авторов остаются под
+   своими лицензиями, которые эти условия не ограничивают: см. NOTICE.txt и CFW-LICENSE.md
+   (PolyForm Noncommercial 1.0.0, https://polyformproject.org/licenses/noncommercial/1.0.0).
+5. Без каких-либо гарантий. Вы ставите и используете программу на свой риск. Там, где это сказано в
+   инструкции, пользуйтесь ей только на стоянке. Не связано с BMW AG; BMW и iDrive - её товарные знаки.

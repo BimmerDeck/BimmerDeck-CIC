@@ -1,0 +1,15 @@
+BimmerDeck - telemetry for BMW CIC HIGH. Noncommercial use only. Terms: TERMS.txt.
+
+This work includes and derives from works under the PolyForm Noncommercial License 1.0.0,
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice: Copyright (c) 2026 josemalm32 (https://github.com/josemalm32)
+
+- CIC Plugin Framework (CFW): framework and installer, on the USB stick unchanged.
+- bmw-cic-mmi, com/instmenu: reading the iDrive controller for the menu of the USB stick.
+  Required Notice: Install menu by jmalm and scrypt_tokens
+- cic-live-monitor: engine identification, request and scale tables (converted to engines.txt, profiles.txt).
+- cic-bmw-diagnostics: ECU and fault code tables (converted; texts translated to Russian and shortened).
+
+LVGL: MIT License. QR code generator: Project Nayuki, MIT License. Font: Source Sans 3, SIL OFL 1.1.
+Not affiliated with or endorsed by BMW AG. BMW and iDrive are trademarks of BMW AG. No warranty.

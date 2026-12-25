@@ -1,0 +1,87 @@
+# BimmerDeck 0.5.0
+
+**English** | [Русский](README.ru.md)
+
+<img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
+
+**[Download the archive for the USB stick](BimmerDeck-0.5.0-USB.zip)**
+
+> **Preview.** 0.5.0 has been tested on a PC and in an emulator only, not yet in a car.
+
+![Screens](docs/screens.png)
+![Menu of the USB stick](docs/menu.png)
+
+Telemetry for the BMW CIC HIGH head unit (hard disk, 1280x480 screen): gauges in the style of the factory Sport displays, sensors, trips, particulate filter, refuelling log, fault memory and acceleration timer. It runs as an app of [CIC Plugin Framework](https://github.com/josemalm32/cic-plugin-framework) (CFW) 0.12 and does not change BMW files or CarPlay.
+
+The interface is in Russian and English. It follows the language of the CIC and can be switched in the settings.
+
+## What has been tested
+
+- In a car: version 0.3.0 on an E91 320d, 2012 (N47D20C): screens, fault memory, fuel level, top line.
+- On a PC and an SH4 emulator only: everything new in 0.4.0 and 0.5.0, including engine values, the menu of the USB stick and reading the controller in it, holding the controller, other engines and the UDS protocol.
+- Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
+
+## Installation
+
+1. Unpack the archive to the root of an empty FAT32 stick: `copie_scr.sh`, `CFW` and `BimmerDeck` must be in the root.
+2. Switch the ignition on, wait for the CIC to start and insert the stick.
+3. If CFW is missing, it installs itself and the CIC restarts. Take the stick out and insert it again.
+4. After a few seconds a menu opens by itself over the CIC screen. Turn and press the iDrive controller to use it. Leave the stick in.
+5. Choose "Install BimmerDeck" or "Update BimmerDeck". After an update or a removal choose "Restart the CIC". Do this only while parked.
+
+The menu has: install; update and remove (shown only when the program is installed); restart the CIC; BimmerDeck version; CIC version; credits and licences; language; close. It opens every time the stick is inserted and is not installed on the CIC. It closes by itself after two minutes without input. The "CICPulse Setup" entry of version 0.4 is removed.
+
+**Use the menu only while parked and close it before driving:** while it is open it can cover the picture of the rear view camera.
+
+The menu reads the controller from the memory of the BMW program, as the install menu of `bmw-cic-mmi` does, and disconnects the BMW screen from it meanwhile. On an unknown CIC version the menu says so and closes without changing anything; install with the file `BimmerDeck/auto` instead. If the controller does not work after the menu, insert the stick again or restart the CIC.
+
+Optional empty files on the stick:
+
+| File | What it does |
+| --- | --- |
+| `BimmerDeck/auto` | installs BimmerDeck at once, without the menu |
+| `BimmerDeck/update_cfw` | runs the CFW installer to replace another CFW version with 0.12.0 |
+| `CFW/uninstall` | removes CFW (together with `CFW/uninstall_apps`, also the apps and their data) |
+| `cicfw-noautostart` in the root | apps do not start by themselves while the stick is in: for restart loops |
+
+Another CFW already in the car is left alone unless `update_cfw` is present. Reports: `BimmerDeck.TXT`, `CFWINSTALL.TXT`.
+
+## Controls
+
+- Every screen is its own entry in the list: dials, sport screen, sensors, trip, particulate filter ("Engine" on petrol cars), last refuelling, refuelling log, fault memory, acceleration timer; below them "Settings" and "About the developer".
+- Controller to the left or BACK: go back. Hold the controller for about a second: settings of the screen, where you choose what each place shows. Where a press has no other use, it opens the settings too.
+- The OPTION button works only in the "Settings" list: CFW does not pass it to full-screen apps.
+- "Settings": top line, warnings, units, language, exchange with the USB stick. The icon of the top line is one of the three that CFW allows; the line cannot be shown without an icon.
+- A value that the car does not have is left out of screens and lists, and another takes its place. A sensor counts as missing when the control unit has given an impossible value ten times in a row.
+- "Frames per second" in the screen settings is the measured drawing speed while the needles move.
+
+## Acceleration timer
+
+The settings of this screen have check boxes for the runs: 0-50, 0-100, 0-200, 60-100, 80-120, 100-200 km/h, 1/8 and 1/4 mile, braking 100-0. With miles selected: 0-30, 0-60, 0-100, 30-50, 50-70, 60-130 mph, braking 60-0.
+
+A run starts by itself while this screen is open: from standstill when the car moves off after a full stop, rolling when it passes the lower speed. Lifting off the throttle discards an unfinished run. Best results are saved.
+
+Times are measured from the speed that the CIC provides, not from GPS. It comes in whole numbers and not continuously, so the bottom of the screen shows an estimate of the error. The constant error of the speedometer is not included. Measure only on a closed course and do not look at the screen while accelerating.
+
+## Engines
+
+168 control unit variants in 77 profiles: diesel M47, M57, N47, N57, petrol N43, N45, N46, N51-N55, N62, N63, N73, N74, S54, S55, S63, S65, S85 and others. The available values differ. If the control unit is not recognised, the top of the screen shows "Unknown unit" with its number: please send it together with `plugin.log`.
+
+## Fault memory
+
+Reading and clearing over KWP and UDS. Clearing works only with the engine off and needs a second press. There are 384 description tables; some descriptions remain in German.
+
+## Data
+
+Trips and refuellings are saved every 5 minutes, when a screen is closed and after the engine stops, and survive an update. Nothing is sent to the internet; the QR code of the trip screen contains only a summary of the trip.
+
+If the voltage or the fuel level is off, put `CFW_DATA/cic-telemetry/telemetry.cfg` on the stick and choose "Load settings from USB":
+
+```
+volt_scale=0.000389
+tank_scale=0.0078125
+```
+
+## Licence
+
+Free for noncommercial use. Changing the program, taking its code apart and publishing copies are not allowed: see `TERMS.txt`. Parts of other authors keep their own licences: see `NOTICE.txt` and `CFW-LICENSE.md`. Not affiliated with BMW AG; BMW and iDrive are its trademarks. No warranty: you install it at your own risk. Do not operate the screen while driving.
