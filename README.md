@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.1
+# BimmerDeck 0.5.2
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.1-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.2-USB.zip)**
 
-> **Preview.** 0.5.1 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.2 has been tested on a PC and in an emulator only, not yet in a car.
 
 ![Screens](docs/screens.png)
 ![Menu of the USB stick](docs/menu.png)
