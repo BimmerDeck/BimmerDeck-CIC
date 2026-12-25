@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.6
+# BimmerDeck 0.5.7
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.6-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.7-USB.zip)**
 
-> **Preview.** 0.5.6 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.5.6 is still to come.
+> **Preview.** 0.5.7 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.5.7 is still to come.
 
 ![Screens](docs/screens-en.png)
 
@@ -37,7 +37,7 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 ## What has been tested
 
 - In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive. In 0.5.5 the screen gives way to CarPlay, which the controller then operates.
-- On a PC and an SH4 emulator only: everything new in 0.5.6 (smooth needles and numbers, faster opening of the screens, the compatibility check), and also other engines and the UDS protocol.
+- On a PC and an SH4 emulator only: everything new in 0.5.6 and 0.5.7 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -72,6 +72,7 @@ Another CFW already in the car is left alone unless `update_cfw` is present. Rep
 ## Controls
 
 - Every screen is its own entry in the list: sport gauges, track gauges (the whole screen, without the arc on the left), sensors, trip, particulate filter ("Engine" on petrol cars), last refuelling, refuelling log, fault memory, acceleration timer; below them "Settings" and "About the developer".
+- Turning the controller goes through the screens in a circle, without the CIC menu: sport dials, track dials, sensors, trip, particulate filter, last refuelling, fault memory, acceleration timer. In the refuelling list, an open fault list, while editing and in the settings it moves the selection as usual; during an acceleration run the screen does not change.
 - Controller to the left or BACK: go back. Hold the controller for 2 seconds: settings of the screen, where you choose what each place shows. In the settings every press applies the choice at once. On CIC units that do not report the release of the controller (2009-2010) a press opens the settings of the gauges.
 - When CarPlay (`bmw-cic-mmi`) appears, BimmerDeck closes its screen so that the controller goes to CarPlay.
 - The OPTION button works only in the "Settings" list: CFW does not pass it to full-screen apps.
