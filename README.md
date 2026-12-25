@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.2
+# BimmerDeck 0.5.3
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.2-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.3-USB.zip)**
 
-> **Preview.** 0.5.2 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.3 has been tested on a PC and in an emulator only, not yet in a car.
 
 ![Screens](docs/screens.png)
 ![Menu of the USB stick](docs/menu.png)
@@ -23,11 +23,11 @@ The interface is in Russian and English. It follows the language of the CIC and 
 
 ## Installation
 
-1. Unpack the archive to the root of an empty FAT32 stick: `copie_scr.sh`, `CFW` and `BimmerDeck` must be in the root.
+1. Unpack the archive to the root of an empty FAT32 stick: `copie_scr.sh`, `CFW`, `BimmerDeck` and `plugins` must be in the root.
 2. Switch the ignition on, wait for the CIC to start and insert the stick.
-3. If CFW is missing, it installs itself and the CIC restarts. Take the stick out and insert it again.
-4. After a few seconds a menu opens by itself over the CIC screen. Turn and press the iDrive controller to use it. Leave the stick in.
-5. Choose "Install BimmerDeck" or "Update BimmerDeck". After an update or a removal choose "Restart the CIC". Do this only while parked.
+3. If CFW is missing, the CFW installer installs it together with BimmerDeck and restarts the CIC. That is all.
+4. If CFW is already there, after a few seconds a menu opens by itself over the CIC screen. Turn and press the iDrive controller to use it. Once it is open, the stick is no longer needed.
+5. Choose "Install BimmerDeck" or "Update BimmerDeck". A bar shows the progress. After an update or a removal choose "Restart the CIC". Do this only while parked.
 
 The menu has: install; update and remove (shown only when the program is installed); restart the CIC; BimmerDeck version; CIC version; credits and licences; language; close. It opens every time the stick is inserted and is not installed on the CIC. It closes by itself after two minutes without input. The "CICPulse Setup" entry of version 0.4 is removed.
 
@@ -39,7 +39,7 @@ Optional empty files on the stick:
 
 | File | What it does |
 | --- | --- |
-| `BimmerDeck/auto` | installs BimmerDeck at once, without the menu |
+| `BimmerDeck/auto` | installs or updates BimmerDeck at once with the CFW installer, without the menu, and restarts the CIC; with the same version already installed the menu opens |
 | `BimmerDeck/update_cfw` | runs the CFW installer to replace another CFW version with 0.12.0 |
 | `CFW/uninstall` | removes CFW (together with `CFW/uninstall_apps`, also the apps and their data) |
 | `cicfw-noautostart` in the root | apps do not start by themselves while the stick is in: for restart loops |
