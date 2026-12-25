@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.0
+# BimmerDeck 0.5.1
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.0-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.1-USB.zip)**
 
-> **Preview.** 0.5.0 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.1 has been tested on a PC and in an emulator only, not yet in a car.
 
 ![Screens](docs/screens.png)
 ![Menu of the USB stick](docs/menu.png)
@@ -18,7 +18,7 @@ The interface is in Russian and English. It follows the language of the CIC and 
 ## What has been tested
 
 - In a car: version 0.3.0 on an E91 320d, 2012 (N47D20C): screens, fault memory, fuel level, top line.
-- On a PC and an SH4 emulator only: everything new in 0.4.0 and 0.5.0, including engine values, the menu of the USB stick and reading the controller in it, holding the controller, other engines and the UDS protocol.
+- On a PC and an SH4 emulator only: everything new since 0.4.0, including engine values, the menu of the USB stick and reading the controller in it, holding the controller, other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -33,7 +33,7 @@ The menu has: install; update and remove (shown only when the program is install
 
 **Use the menu only while parked and close it before driving:** while it is open it can cover the picture of the rear view camera.
 
-The menu reads the controller from the memory of the BMW program, as the install menu of `bmw-cic-mmi` does, and disconnects the BMW screen from it meanwhile. On an unknown CIC version the menu says so and closes without changing anything; install with the file `BimmerDeck/auto` instead. If the controller does not work after the menu, insert the stick again or restart the CIC.
+The menu reads the controller from the memory of the BMW program, as the install menu of `bmw-cic-mmi` does, and disconnects the BMW screen from it meanwhile. If the menu does not open, or the controller is not found on your CIC version, BimmerDeck installs itself and the screen shows the result. If the controller does not work after the menu, insert the stick again or restart the CIC.
 
 Optional empty files on the stick:
 
