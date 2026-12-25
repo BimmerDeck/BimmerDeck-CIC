@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.7
+# BimmerDeck 0.5.8
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.7-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.8-USB.zip)**
 
-> **Preview.** 0.5.7 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.5.7 is still to come.
+> **Preview.** 0.5.8 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.5.8 is still to come.
 
 ![Screens](docs/screens-en.png)
 
@@ -25,8 +25,8 @@ The interface is in Russian and English. It follows the language of the CIC and 
 - **Sport gauges:** power and torque dials with six more values.
 - **Track gauges:** the whole screen with an RPM bar, two large dials and six values; hot oil and coolant turn red.
 - **Sensors:** eight values of your choice, such as temperatures, pressures, voltage, fuel level and consumption.
-- **Trip:** time, distance, fuel, averages and maximums, with a QR code to take the summary to a phone.
-- **Particulate filter:** soot, ash, pressure and regenerations; on petrol cars an "Engine" screen instead.
+- **Trip:** time, distance, fuel, averages and maximums. The screen settings save them to USB and reset the trip and the total separately.
+- **Particulate filter:** a drawing of the filter whose cells light up as soot builds up (the full scale is 40 g, not a BMW limit); soot, ash, pressure, temperature and regenerations; on petrol cars an "Engine" screen instead.
 - **Refuelling log:** refuellings are noticed and recorded by themselves, the price can be added.
 - **Fault memory:** reads all control units and clears faults.
 - **Performance timer:** 0-100, 80-120, 100-200 km/h, 1/4 mile, braking and others.
@@ -37,7 +37,7 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 ## What has been tested
 
 - In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive. In 0.5.5 the screen gives way to CarPlay, which the controller then operates.
-- On a PC and an SH4 emulator only: everything new in 0.5.6 and 0.5.7 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check), and also other engines and the UDS protocol.
+- On a PC and an SH4 emulator only: everything new in 0.5.6 to 0.5.8 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check, the new filter screen, the trip on a USB stick), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -100,7 +100,9 @@ Reading and clearing over KWP and UDS. Clearing works only with the engine off a
 
 ## Data
 
-Trips and refuellings are saved every 5 seconds while something changes, when a screen is closed and after the engine stops, and survive an update. Nothing is sent to the internet; the QR code of the trip screen contains only a summary of the trip.
+Trips and refuellings are saved every 5 seconds while something changes, when a screen is closed and after the engine stops, and survive an update. Nothing is sent to the internet.
+
+The trip can be taken away on any FAT32 stick, with nothing to prepare on it: Trip screen, hold the controller, Save to USB. It writes a text file `CFW_DATA/cic-telemetry/trip-YYYY-MM-DD-HHMM.txt`, a new one each time.
 
 If the voltage or the fuel level is off, put `CFW_DATA/cic-telemetry/telemetry.cfg` on the stick and choose "Load settings from USB":
 
