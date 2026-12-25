@@ -1,12 +1,12 @@
-# BimmerDeck 0.5.3
+# BimmerDeck 0.5.4
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.5.3-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.5.4-USB.zip)**
 
-> **Preview.** 0.5.3 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.4 has been tested on a PC and in an emulator only, not yet in a car.
 
 ![Screens](docs/screens.png)
 ![Menu of the USB stick](docs/menu.png)
@@ -48,11 +48,13 @@ Another CFW already in the car is left alone unless `update_cfw` is present. Rep
 
 ## Controls
 
-- Every screen is its own entry in the list: dials, sport screen, sensors, trip, particulate filter ("Engine" on petrol cars), last refuelling, refuelling log, fault memory, acceleration timer; below them "Settings" and "About the developer".
+- Every screen is its own entry in the list: sport gauges, track gauges (the whole screen, without the arc on the left), sensors, trip, particulate filter ("Engine" on petrol cars), last refuelling, refuelling log, fault memory, acceleration timer; below them "Settings" and "About the developer".
 - Controller to the left or BACK: go back. Hold the controller for about a second: settings of the screen, where you choose what each place shows. Where a press has no other use, it opens the settings too.
 - The OPTION button works only in the "Settings" list: CFW does not pass it to full-screen apps.
 - "Settings": top line, warnings, units, language, exchange with the USB stick. The icon of the top line is one of the three that CFW allows; the line cannot be shown without an icon.
 - A value that the car does not have is left out of screens and lists, and another takes its place. A sensor counts as missing when the control unit has given an impossible value ten times in a row.
+- The top line shows up to four values separated by " | ": temperatures, consumption now and average, range, trip distance, average speed and others. The range is calculated from the fuel in the tank and the average consumption and may differ from the instrument cluster.
+- "Auto scale" in the settings of the sport gauges and the track gauges, for tuned cars: when power, torque or boost stays above the end of the scale, the scale grows to the next step and stays so. Without the check mark the limit does not change. Power, torque and boost scales can also be set by hand there.
 - "Frames per second" in the screen settings is the measured drawing speed while the needles move.
 
 ## Acceleration timer
@@ -73,7 +75,7 @@ Reading and clearing over KWP and UDS. Clearing works only with the engine off a
 
 ## Data
 
-Trips and refuellings are saved every 5 minutes, when a screen is closed and after the engine stops, and survive an update. Nothing is sent to the internet; the QR code of the trip screen contains only a summary of the trip.
+Trips and refuellings are saved every 5 seconds while something changes, when a screen is closed and after the engine stops, and survive an update. Nothing is sent to the internet; the QR code of the trip screen contains only a summary of the trip.
 
 If the voltage or the fuel level is off, put `CFW_DATA/cic-telemetry/telemetry.cfg` on the stick and choose "Load settings from USB":
 
