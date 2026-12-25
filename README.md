@@ -8,17 +8,36 @@
 
 > **Preview.** 0.5.4 has been tested on a PC and in an emulator only, not yet in a car.
 
-![Screens](docs/screens.png)
-![Menu of the USB stick](docs/menu.png)
+![Screens](docs/screens-en.png)
 
-Telemetry for the BMW CIC HIGH head unit (hard disk, 1280x480 screen): gauges in the style of the factory Sport displays, sensors, trips, particulate filter, refuelling log, fault memory and acceleration timer. It runs as an app of [CIC Plugin Framework](https://github.com/josemalm32/cic-plugin-framework) (CFW) 0.12 and does not change BMW files or CarPlay.
+Menu of the USB stick:
+
+![Menu of the USB stick](docs/menu-en.png)
+
+The pictures come from the PC test, the values in them are examples.
+
+Telemetry for the BMW CIC HIGH head unit (hard disk, 1280x480 screen) in the style of the factory menus. It runs as an app of [CIC Plugin Framework](https://github.com/josemalm32/cic-plugin-framework) (CFW) 0.12 and does not change BMW files or CarPlay.
 
 The interface is in Russian and English. It follows the language of the CIC and can be switched in the settings.
 
+## What it shows
+
+- **Sport gauges:** power and torque dials with six more values.
+- **Track gauges:** the whole screen with an RPM bar, two large dials and six values; hot oil and coolant turn red.
+- **Sensors:** eight values of your choice, such as temperatures, pressures, voltage, fuel level and consumption.
+- **Trip:** time, distance, fuel, averages and maximums, with a QR code to take the summary to a phone.
+- **Particulate filter:** soot, ash, pressure and regenerations; on petrol cars an "Engine" screen instead.
+- **Refuelling log:** refuellings are noticed and recorded by themselves, the price can be added.
+- **Fault memory:** reads all control units and clears faults.
+- **Performance timer:** 0-100, 80-120, 100-200 km/h, 1/4 mile, braking and others.
+- **Top line in the CIC menus:** up to four values, for example consumption, range and temperatures.
+
+Every place on the gauges and the sensor screen can be set to another value, units are metric or imperial, and scales adapt to tuned engines.
+
 ## What has been tested
 
-- In a car: version 0.3.0 on an E91 320d, 2012 (N47D20C): screens, fault memory, fuel level, top line.
-- On a PC and an SH4 emulator only: everything new since 0.4.0, including engine values, the menu of the USB stick and reading the controller in it, holding the controller, other engines and the UDS protocol.
+- In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. This was rebuilt in 0.5.3.
+- On a PC and an SH4 emulator only: everything new since 0.4.0, including engine values, installing from the menu of the USB stick, holding the controller, other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -71,7 +90,7 @@ Times are measured from the speed that the CIC provides, not from GPS. It comes 
 
 ## Fault memory
 
-Reading and clearing over KWP and UDS. Clearing works only with the engine off and needs a second press. There are 384 description tables; some descriptions remain in German.
+Reading and clearing over KWP and UDS. Clearing works only with the engine off and needs a second press. There are 384 description tables. In the English interface the names of the faults are shown as in the catalogue, many of them in German.
 
 ## Data
 
