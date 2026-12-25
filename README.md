@@ -6,7 +6,7 @@
 
 **[Download the archive for the USB stick](BimmerDeck-0.5.5-USB.zip)**
 
-> **Preview.** 0.5.5 has been tested on a PC and in an emulator only, not yet in a car.
+> **Preview.** 0.5.5 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.4 runs in a car; the car test of 0.5.5 is still to come.
 
 ![Screens](docs/screens-en.png)
 
