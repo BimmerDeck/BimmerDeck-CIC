@@ -4,7 +4,7 @@
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.6.2-USB.zip)**
+**[Download the Windows installer (exe)](https://github.com/BimmerDeck/BimmerDeck-CIC/raw/main/BimmerDeck-0.6.2.exe)** | [Archive for the USB stick (zip)](BimmerDeck-0.6.2-USB.zip)
 
 > **Preview.** 0.6.2 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.6.2 is still to come.
 
@@ -41,6 +41,19 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
+
+### USB stick from Windows
+
+![Windows installer](docs/installer-en.png)
+
+`BimmerDeck-0.6.2.exe` prepares the stick by itself: formats it as FAT32, writes BimmerDeck, checks it by reading it back and ejects the stick. No internet is needed, the archive is inside. Instructions and common problems are built in.
+
+- **Formatting erases everything on the stick.** The program shows what is on it and asks first. If the stick already has BimmerDeck, only its files can be updated. External drives are not listed.
+- "Install at once, no menu" is on by default: in the car just insert the stick, the CIC restarts by itself.
+- There is no paid digital signature, so Windows says "Unknown publisher": "More info", "Run anyway". Administrator rights are needed for formatting.
+- The installer has been tested in Wine and ReactOS with virtual sticks. The test on real Windows is still to come: use a stick without files you need.
+
+### USB stick by hand
 
 1. Unpack the archive to the root of an empty FAT32 stick: `copie_scr.sh`, `CFW`, `BimmerDeck` and `plugins` must be in the root.
 2. Switch the ignition on, wait for the CIC to start and insert the stick.
