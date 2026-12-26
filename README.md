@@ -1,12 +1,12 @@
-# BimmerDeck 0.6.0
+# BimmerDeck 0.6.1
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.6.0-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.6.1-USB.zip)**
 
-> **Preview.** 0.6.0 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.6.0 is still to come.
+> **Preview.** 0.6.1 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.6.1 is still to come.
 
 ![Screens](docs/screens-en.png)
 
@@ -25,7 +25,7 @@ The interface is in Russian and English. It follows the language of the CIC and 
 - **Sport gauges:** power and torque dials with six more values.
 - **Track gauges:** the whole screen with an RPM bar, two large dials and six values; hot oil and coolant turn red.
 - **Sensors:** eight values of your choice, such as temperatures, pressures, voltage, fuel level and consumption.
-- **Trip:** time, distance, fuel, averages and maximums. The screen settings save them to USB and reset the trip and the total separately.
+- **Trip:** a car on the road to the pump shows the range, with time, distance, fuel, averages and maximums below. A push switches between "Trip" and "Total"; the screen settings save to USB and reset each separately. The car body can be chosen from 28 models that had a CIC.
 - **Particulate filter:** a drawing of the filter whose cells light up as soot builds up (the full scale is 40 g, not a BMW limit); soot, ash, pressure, temperature and regenerations; on petrol cars an "Engine" screen instead.
 - **Refuelling log:** refuellings are noticed and recorded by themselves, the price can be added.
 - **Fault memory:** reads all control units and clears faults.
@@ -37,7 +37,7 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 ## What has been tested
 
 - In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive. In 0.5.5 the screen gives way to CarPlay, which the controller then operates.
-- On a PC and an SH4 emulator only: everything new in 0.5.6 to 0.6.0 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check, the new filter screen, the trip on a USB stick, the own menu), and also other engines and the UDS protocol.
+- On a PC and an SH4 emulator only: everything new in 0.5.6 to 0.6.1 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check, the new filter screen, the trip on a USB stick, the own menu, the range from the cluster, the car body, deleting a refuelling), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
@@ -75,9 +75,10 @@ Another CFW already in the car is left alone unless `update_cfw` is present. Rep
 - Turning the controller goes through the screens in a circle, without the CIC menu: sport dials, track dials, sensors, trip, particulate filter, last refuelling, fault memory, acceleration timer. In the refuelling list, an open fault list, while editing and in the settings it moves the selection as usual; during an acceleration run the screen does not change.
 - Controller to the left or BACK: go back, as the tab with the arrow at the left edge reminds; from a screen to the menu, from the menu to the CIC (to the left only from the leftmost tiles). Hold the controller for 2 seconds: settings of the screen, where you choose what each place shows. In the settings every press applies the choice at once. On CIC units that do not report the release of the controller (2009-2010) a press opens the settings of the gauges.
 - When CarPlay (`bmw-cic-mmi`) appears, BimmerDeck closes its screen so that the controller goes to CarPlay.
-- "Settings": top line and its values, warnings, units, language, exchange with the USB stick, default settings, about the developer. The icon of the top line is one of the three that CFW allows; the line cannot be shown without an icon.
+- To delete a refuelling, hold the controller on its row in the log or on the refuelling screen: it is the first item of the menu and needs a second press.
+- "Settings": top line and its values, warnings, units, source of the range, car body, language, exchange with the USB stick, default settings, about the developer. The icon of the top line is one of the three that CFW allows; the line cannot be shown without an icon.
 - A value that the car does not have is left out of screens and lists, and another takes its place. A sensor counts as missing when the control unit has given an impossible value ten times in a row.
-- The top line shows up to four values separated by " | ": temperatures, consumption now and average, range, trip distance, average speed and others. The range is calculated from the fuel in the tank and the average consumption and may differ from the instrument cluster. Until the program has driven enough, the usual consumption of such an engine is included, for example 6.5 l/100 km for a four-cylinder diesel; from 100 km on only the measured one counts. If the line is longer than the 63 characters that CFW accepts, spaces and some units are left out.
+- The top line shows up to four values separated by " | ": temperatures, consumption now and average, range, trip distance, average speed and others. The range comes from the instrument cluster through the CIC when the CIC passes it on; the settings can switch to a calculation from the fuel in the tank and the average consumption. The calculation is also used when the CIC sends nothing, and the trip screen says so. Until the program has driven enough, the usual consumption of such an engine is included, for example 6.5 l/100 km for a four-cylinder diesel; from 100 km on only the measured one counts. If the line is longer than the 63 characters that CFW accepts, spaces and some units are left out.
 - "Auto scale" in the settings of the sport gauges and the track gauges, for tuned cars: when power, torque or boost stays above the end of the scale, the scale grows to the next step and stays so. Without the check mark the limit does not change. Power, torque and boost scales can also be set by hand there.
 - "Frames per second" in the screen settings is the measured drawing speed while the needles move.
 
