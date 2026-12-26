@@ -1,12 +1,12 @@
-# BimmerDeck 0.6.1
+# BimmerDeck 0.6.2
 
 **English** | [Русский](README.ru.md)
 
 <img src="logo/BimmerDeck.png" width="160" alt="BimmerDeck">
 
-**[Download the archive for the USB stick](BimmerDeck-0.6.1-USB.zip)**
+**[Download the archive for the USB stick](BimmerDeck-0.6.2-USB.zip)**
 
-> **Preview.** 0.6.1 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.6.1 is still to come.
+> **Preview.** 0.6.2 has been tested on a PC, in an emulator of the CIC processor and with a copy of the stock installer: all tests pass and everything works there. The previous version 0.5.5 runs in a car; the car test of 0.6.2 is still to come.
 
 ![Screens](docs/screens-en.png)
 
@@ -37,7 +37,7 @@ Every place on the gauges and the sensor screen can be set to another value, uni
 ## What has been tested
 
 - In a car, an E91 320d of 2012 (N47D20C): version 0.3.0 with its screens, fault memory, fuel level and top line; in 0.5.1 and 0.5.2 the menu of the USB stick opened and the controller worked in it, but installing from it did not. In 0.5.4 the installation worked, the screens open and engine values arrive. In 0.5.5 the screen gives way to CarPlay, which the controller then operates.
-- On a PC and an SH4 emulator only: everything new in 0.5.6 to 0.6.1 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check, the new filter screen, the trip on a USB stick, the own menu, the range from the cluster, the car body, deleting a refuelling), and also other engines and the UDS protocol.
+- On a PC and an SH4 emulator only: everything new in 0.5.6 to 0.6.2 (smooth needles and numbers, screens prepared in advance, turning through the screens, the compatibility check, the new filter screen, the trip on a USB stick, the own menu, the range from the cluster, the car body, deleting a refuelling), and also other engines and the UDS protocol.
 - Codes and scales for other engines come from open projects and have not been checked in cars. Fuel consumption is calculated.
 
 ## Installation
